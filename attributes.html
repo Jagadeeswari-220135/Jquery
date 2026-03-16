@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Attribute Methods</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+$(document).ready(function(){
+
+// Change image source using attr()
+$("#changeImg").click(function(){
+    $("#myImg").attr("src","https://via.placeholder.com/150/ff0000");
+});
+
+// Remove attribute using removeAttr()
+$("#removeTitle").click(function(){
+    $("#myImg").removeAttr("title");
+});
+
+// Enable / Disable checkbox using prop()
+$("#disableCheck").click(function(){
+    $("#agree").prop("disabled", true);
+});
+
+$("#enableCheck").click(function(){
+    $("#agree").prop("disabled", false);
+});
+
+// Retrieve input value using val()
+$("#getValue").click(function(){
+    var name = $("#username").val();
+    alert("Entered Name: " + name);
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>jQuery Attribute Methods Example</h2>
+
+<!-- Image Example -->
+<img id="myImg" src="https://via.placeholder.com/150" title="sample image">
+<br><br>
+
+<button id="changeImg">Change Image Source</button>
+<button id="removeTitle">Remove Image Title</button>
+
+<br><br>
+
+<!-- Checkbox Example -->
+<input type="checkbox" id="agree"> Accept Terms
+<br><br>
+
+<button id="disableCheck">Disable Checkbox</button>
+<button id="enableCheck">Enable Checkbox</button>
+
+<br><br>
+
+<!-- Input Value Example -->
+<input type="text" id="username" placeholder="Enter your name">
+<button id="getValue">Get Input Value</button>
+
+</body>
+</html>

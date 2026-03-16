@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery DOM Traversing</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+.container{
+border:2px solid black;
+padding:10px;
+margin:10px;
+}
+
+.box{
+border:1px solid gray;
+padding:10px;
+margin:5px;
+}
+
+.highlight{
+background:yellow;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+/* Parent Traversal */
+
+$("#parentBtn").click(function(){
+    $("#child1").parent().addClass("highlight");
+});
+
+$("#parentsBtn").click(function(){
+    $("#child1").parents().addClass("highlight");
+});
+
+$("#parentsUntilBtn").click(function(){
+    $("#child1").parentsUntil("body").addClass("highlight");
+});
+
+/* Children Traversal */
+
+$("#childrenBtn").click(function(){
+    $("#parentDiv").children().addClass("highlight");
+});
+
+$("#findBtn").click(function(){
+    $("#parentDiv").find("span").addClass("highlight");
+});
+
+/* Sibling Traversal */
+
+$("#siblingsBtn").click(function(){
+    $("#child2").siblings().addClass("highlight");
+});
+
+$("#nextBtn").click(function(){
+    $("#child2").next().addClass("highlight");
+});
+
+$("#nextAllBtn").click(function(){
+    $("#child2").nextAll().addClass("highlight");
+});
+
+$("#prevBtn").click(function(){
+    $("#child3").prev().addClass("highlight");
+});
+
+$("#prevAllBtn").click(function(){
+    $("#child3").prevAll().addClass("highlight");
+});
+
+/* Filtering Methods */
+
+$("#firstBtn").click(function(){
+    $("li").first().addClass("highlight");
+});
+
+$("#lastBtn").click(function(){
+    $("li").last().addClass("highlight");
+});
+
+$("#eqBtn").click(function(){
+    $("li").eq(2).addClass("highlight");
+});
+
+$("#filterBtn").click(function(){
+    $("li").filter(".special").addClass("highlight");
+});
+
+$("#notBtn").click(function(){
+    $("li").not(".special").addClass("highlight");
+});
+
+});
+</script>
+</head>
+
+<body>
+
+<h2>DOM Traversing Demo</h2>
+
+<div class="container" id="parentDiv">
+
+<div class="box" id="child1">Child 1 <span>Span A</span></div>
+<div class="box" id="child2">Child 2 <span>Span B</span></div>
+<div class="box" id="child3">Child 3 <span>Span C</span></div>
+
+</div>
+
+<h3>Parent Traversal</h3>
+<button id="parentBtn">parent()</button>
+<button id="parentsBtn">parents()</button>
+<button id="parentsUntilBtn">parentsUntil()</button>
+
+<h3>Children Traversal</h3>
+<button id="childrenBtn">children()</button>
+<button id="findBtn">find()</button>
+
+<h3>Sibling Traversal</h3>
+<button id="siblingsBtn">siblings()</button>
+<button id="nextBtn">next()</button>
+<button id="nextAllBtn">nextAll()</button>
+<button id="prevBtn">prev()</button>
+<button id="prevAllBtn">prevAll()</button>
+
+<h3>Filtering Methods</h3>
+
+<ul>
+<li>Item 1</li>
+<li class="special">Item 2</li>
+<li>Item 3</li>
+<li class="special">Item 4</li>
+<li>Item 5</li>
+</ul>
+
+<button id="firstBtn">first()</button>
+<button id="lastBtn">last()</button>
+<button id="eqBtn">eq(2)</button>
+<button id="filterBtn">filter(.special)</button>
+<button id="notBtn">not(.special)</button>
+
+</body>
+</html>

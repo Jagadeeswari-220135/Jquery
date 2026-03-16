@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Selectors Demo</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+.box{color:blue;}
+.highlight{background-color:yellow;}
+</style>
+
+<script>
+$(document).ready(function(){
+
+/* Basic Selectors */
+$("p").css("color","red");                // element
+$("#para1").css("font-weight","bold");    // id
+$(".box").css("border","2px solid black");// class
+$("h2,p").css("background","lightgray");  // multiple elements
+
+/* Hierarchy Selectors */
+$("div p").css("color","green");          // parent child
+$("ul > li").css("color","purple");       // direct child
+$("#p1 + p").css("background","pink");    // next element
+$("#p1 ~ p").css("font-style","italic");  // all siblings
+
+/* Filter Selectors */
+$("li:first").css("color","red");
+$("li:last").css("color","blue");
+$("li:eq(2)").css("background","yellow");
+$("li:even").css("background","#ddd");
+$("li:odd").css("background","#bbb");
+$("p:not(.box)").css("border","1px solid red");
+
+/* Attribute Selectors */
+$("[title]").css("background","lightblue");
+$("[type=text]").css("border","2px solid green");
+$("[title^=he]").css("color","orange");
+$("[title$=lo]").css("font-size","20px");
+$("[title*=ell]").css("font-style","italic");
+
+});
+</script>
+</head>
+
+<body>
+
+<h2>jQuery Selector Examples</h2>
+
+<p id="para1" class="box" title="hello">Paragraph 1</p>
+<p id="p1" title="hello">Paragraph 2</p>
+<p class="box">Paragraph 3</p>
+<p>Paragraph 4</p>
+
+<div>
+<p>Paragraph inside div</p>
+</div>
+
+<ul>
+<li>Item 1</li>
+<li>Item 2</li>
+<li>Item 3</li>
+<li>Item 4</li>
+<li>Item 5</li>
+</ul>
+
+<input type="text" value="Name">
+<input type="password">
+
+</body>
+</html>

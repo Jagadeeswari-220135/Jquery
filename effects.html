@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>jQuery Effects Demo</title>
+
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+#box{
+width:100px;
+height:100px;
+background:red;
+position:relative;
+margin:20px;
+}
+
+#panel{
+background:#ddd;
+padding:20px;
+display:none;
+}
+
+button{
+margin:5px;
+padding:8px;
+}
+</style>
+
+<script>
+$(document).ready(function(){
+
+/* Basic Effects */
+
+$("#showBtn").click(function(){
+    $("#panel").show();
+});
+
+$("#hideBtn").click(function(){
+    $("#panel").hide();
+});
+
+$("#toggleBtn").click(function(){
+    $("#panel").toggle();
+});
+
+
+/* Fade Effects */
+
+$("#fadeInBtn").click(function(){
+    $("#box").fadeIn();
+});
+
+$("#fadeOutBtn").click(function(){
+    $("#box").fadeOut();
+});
+
+$("#fadeToggleBtn").click(function(){
+    $("#box").fadeToggle();
+});
+
+$("#fadeToBtn").click(function(){
+    $("#box").fadeTo(1000,0.3);
+});
+
+
+/* Sliding Effects */
+
+$("#slideDownBtn").click(function(){
+    $("#panel").slideDown();
+});
+
+$("#slideUpBtn").click(function(){
+    $("#panel").slideUp();
+});
+
+$("#slideToggleBtn").click(function(){
+    $("#panel").slideToggle();
+});
+
+
+/* Custom Animation */
+
+$("#animateBtn").click(function(){
+    $("#box").animate({
+        left: '250px',      // move horizontally
+        opacity: '0.5',     // change opacity
+        height: '150px',    // resize
+        width: '150px'
+    });
+});
+
+});
+</script>
+
+</head>
+
+<body>
+
+<h2>jQuery Effects Demonstration</h2>
+
+<!-- Basic Effects -->
+<h3>Basic Effects</h3>
+<button id="showBtn">Show</button>
+<button id="hideBtn">Hide</button>
+<button id="toggleBtn">Toggle</button>
+
+<div id="panel">This is a panel for show/hide example</div>
+
+<!-- Fade Effects -->
+<h3>Fade Effects</h3>
+<button id="fadeInBtn">Fade In</button>
+<button id="fadeOutBtn">Fade Out</button>
+<button id="fadeToggleBtn">Fade Toggle</button>
+<button id="fadeToBtn">Fade To 30%</button>
+
+<!-- Sliding Effects -->
+<h3>Sliding Effects</h3>
+<button id="slideDownBtn">Slide Down</button>
+<button id="slideUpBtn">Slide Up</button>
+<button id="slideToggleBtn">Slide Toggle</button>
+
+<!-- Custom Animation -->
+<h3>Custom Animation</h3>
+<button id="animateBtn">Animate Box</button>
+
+<div id="box"></div>
+
+</body>
+</html>

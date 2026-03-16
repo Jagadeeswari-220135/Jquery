@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Style Manipulation</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+    $(document).ready(function(){
+
+        // Change text color using css()
+        $("#changeColor").click(function(){
+            $("#text").css("color","blue");
+        });
+
+        // Add highlight class
+        $("#addHighlight").click(function(){
+            $("#text").addClass("highlight");
+        });
+
+        // Remove highlight class
+        $("#removeHighlight").click(function(){
+            $("#text").removeClass("highlight");
+        });
+
+        // Toggle theme
+        $("#toggleTheme").click(function(){
+            $("body").toggleClass("darkTheme");
+        });
+
+        // Check if class exists
+        $("#checkClass").click(function(){
+            if($("#text").hasClass("highlight")){
+                alert("Highlight class is applied");
+            }else{
+                alert("Highlight class is not applied");
+            }
+        });
+
+    });
+    </script>
+</head>
+
+<body>
+
+<h2 id="text">jQuery CSS Manipulation Example</h2>
+
+<div class="box">
+    <p>Click buttons to see style effects</p>
+</div>
+
+<button id="changeColor">Change Color</button>
+<button id="addHighlight">Add Highlight</button>
+<button id="removeHighlight">Remove Highlight</button>
+<button id="toggleTheme">Toggle Theme</button>
+<button id="checkClass">Check Class</button>
+
+</body>
+</html>
